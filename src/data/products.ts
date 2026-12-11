@@ -1,8 +1,9 @@
 import type { Product } from '../types'
+import { chaveiroAbridor } from './chaveiroAbridor'
 
 // Only the collection confirmed by the studio is listed here.
 // Only confirmed prices and dimensions are listed; lead times are agreed by WhatsApp.
-export const products: Product[] = [{
+export const products: Product[] = [chaveiroAbridor, {
   id: 'natal-pote-biscoito',
   slug: 'pote-natalino-biscoito',
   name: 'Pote natalino com tampa — Biscoito',
