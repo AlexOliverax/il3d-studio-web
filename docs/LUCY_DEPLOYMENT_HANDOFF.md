@@ -1,28 +1,27 @@
 # Publicação do IL 3D Studio no servidor da Lucy
 
-O domínio existente usa Caddy e arquivos estáticos em
-`/opt/il3d-studio-web/dist`. O repositório é
-https://github.com/AlexOliverax/il3d-studio-web.
+**Este documento não autoriza um deploy.** Codex prepara a revisão; Lucy publica a partir do código que corresponde à versão pública.
 
-## Atualizar a versão
+## Identificar a base antes de integrar
 
-Depois de a correção estar em `main`, executar no servidor:
+1. Conferir no servidor qual pasta ou ligação simbólica o Caddy está servindo e registrar o commit, a branch e as alterações locais usados na release. `/opt/il3d-studio-web/dist` é a referência histórica, não uma confirmação do caminho atual.
+2. Identificar a fonte exata da versão pública. Nem `main` nem a branch de revisão devem substituir integralmente o site sem essa conferência. Se a fonte não for identificável, parar e reconciliar com a Lucy antes de criar uma release.
+3. Aplicar somente [os dois commits funcionais aprovados para revisão](https://github.com/AlexOliverax/il3d-studio-web/compare/74a6b89ba275dea47f831e5b4ae7129557a81521...21fd0df762965caaf8f0b9b921b6ffb38d88f254) (`4562dbf` e `21fd0df`, nessa ordem), em checkout separado sobre a fonte confirmada. Resolver eventuais conflitos preservando os produtos, preços, variações, imagens e itens exclusivos da versão pública.
+4. Antes do deploy, salvar e testar uma cópia integral da versão servida e da configuração indispensável à restauração, sem expor segredos. Manter a release anterior disponível.
 
-```bash
-cd /opt/il3d-studio-web
-git status --short
-# Continuar somente se não houver modificações locais a preservar.
-git pull --ff-only origin main
-npm ci
-npm test
-npm run build
-```
+## Preparar e validar a release
 
-Preservar o `.env` existente e a configuração de WhatsApp. O build precisa
-terminar com sucesso antes de disponibilizar o novo `dist/`. Para uma publicação
-sem interrupção, gerar o build em um checkout de release separado e trocar
-atomicamente a pasta/ligação servida pelo Caddy. Não alterar DNS, TLS ou outros
-serviços do servidor para esta atualização.
+Executar `npm ci`, `npm test`, `npm run lint` e `npm run build` no checkout de revisão. Preservar as demais configurações locais. Conferir no pacote de prévia que **Anjos do Brasil**, **Sunset Arcade** e **Chaveiro Abridor de Lata** continuam presentes, além do restante do catálogo. Comparar produtos, variantes e preços publicados antes e depois; conferir os filtros com o catálogo integrado, não só com os dados da branch de revisão.
+
+No celular, conferir menu, catálogo, detalhes e formulário. Abrir os destinos do WhatsApp sem enviar, inclusive **Meu Orçamento** e **Orçamento Rápido**: número **+55 11 95045-5233** e mensagem apropriada a cada fluxo.
+
+Só depois de concluir as verificações e confirmar os dados comerciais pendentes, Lucy pode trocar atomicamente a pasta ou ligação servida pelo Caddy. Não alterar DNS, TLS ou outros serviços.
+
+## Dados e imagens ainda pendentes
+
+- **Porta-fotos de Natal:** a [ficha de produção](catalogo/PORTA-FOTOS-2026-10-28.md) registra a solicitação a Mariko sob `producao-porta-fotos-natal-v05-20261028`, mas não registra preço final. Recuperar o orçamento original, confirmar se os cinco modelos têm o mesmo valor e não repetir a movimentação de estoque. A [foto real da coleção](../public/images/natal-porta-fotos/colecao-real.jpg) pode complementar a galeria; não atesta entrega nem substitui uma foto com referência de tamanho.
+- **Coleção Cristã em HueForge:** usar o mesmo preço no catálogo e no destaque. A conversa original indicada pelo proprietário é a melhor pista para recuperar o orçamento; não preencher sem confirmar o valor.
+- Não publicar preço, prazo, condição de troca, depoimento ou foto de entrega sem comprovação ou confirmação apropriada.
 
 ## Verificar
 
