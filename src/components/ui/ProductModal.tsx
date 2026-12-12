@@ -79,6 +79,18 @@ export function ProductModal({
                 </span>
               )}
             </div>
+            {product.gallery?.map((photo) => (
+              <OptimizedImage
+                key={photo.src}
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width || 800}
+                height={photo.height || 600}
+                type={photo.type}
+                aspectRatio="4/3"
+                className="product-modal__img"
+              />
+            ))}
           </div>
 
           {/* Coluna de Informações */}
