@@ -10,7 +10,7 @@ interface CommercialTerms {
 }
 
 // Preencher somente dados explicitamente aprovados para publicação.
-export const COMMERCIAL_TERMS: CommercialTerms = {}
+export const COMMERCIAL_TERMS: CommercialTerms = { payment: 'Pagamento por Pix ou cartão.' }
 
 export const SITE_CONFIG = {
   name: 'IL 3D Studio',
