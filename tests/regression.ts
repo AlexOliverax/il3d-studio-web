@@ -62,14 +62,14 @@ for (const collection of catalogCollections) {
   assert(filterCatalog(products, collection.id).length > 0)
 }
 assert.deepEqual(filterCatalog(products, 'natal', 'arvore'), filterCatalog(products, 'natal', 'árvore'), 'Search ignores accents')
-assert.equal(filterCatalog(products, 'hueforge', 'casinha').length, 0, 'Search respects collection')
+assert.deepEqual(filterCatalog(products, 'hueforge', 'casinha'), filterCatalog(products, 'todos', 'casinha'), 'Text search spans all collections')
 assert.equal(filterCatalog(products, 'todos', 'inexistente-xyz').length, 0)
 const ornaments = products.filter(p => p.id.startsWith('natal-biscoito-'))
 assert.equal(ornaments.length, 6)
 assert(ornaments.every(p => p.status === 'QUOTE_ONLY' && p.licenseStatus === 'ORIGINAL' && p.image.type === 'DIGITAL_RENDER'))
 const catalog = renderToStaticMarkup(React.createElement(CollectionSection, { onAddToCart: noop, onOpenDetails: noop, isInCart: () => false }))
 assert.equal((catalog.match(/class="product-card product-card--/g) ?? []).length, CATALOG_PAGE_SIZE, 'Only one page of products renders')
-assert(catalog.includes('Buscar nesta coleção') && catalog.includes('Próxima'))
+assert(catalog.includes('Buscar em todo o catálogo') && catalog.includes('Preço inicial até') && catalog.includes('Maior dimensão até') && catalog.includes('Próxima'))
 const developmentProduct = { ...ornaments[0], status: 'DEVELOPMENT' as const, developmentNote: 'Encaixe precisa de teste' }
 for (const markup of [
   renderToStaticMarkup(React.createElement(ProductCard, { product: developmentProduct, onAddToCart: noop, onOpenDetails: noop, isInCart: false })),
@@ -94,3 +94,39 @@ assert(newYearModal.includes('<video controls="" playsinline="" preload="none"')
 assert(newYearModal.includes('kind="captions"') && newYearModal.includes('Demonstração ilustrativa em 3D'))
 assert(!newYearModal.includes('autoPlay') && !newYearModal.includes('autoplay'))
 console.log('Passed: New Year discovery, video assets, captions and user-controlled playback.')
+
+const { catalogPriceLabel, catalogSizeCm } = await import('../src/utils/catalog')
+const pricedProduct = { ...product, startingPrice: 49.9, approximateDimensions: '10 × 4,5 × 1 cm' }
+const unknownProduct = { ...product, startingPrice: undefined, price: undefined, approximateDimensions: undefined }
+assert.equal(catalogPriceLabel(pricedProduct)?.split(String.fromCharCode(160)).join(' '), 'a partir de R$ 49,90')
+assert.equal(catalogSizeCm(pricedProduct), 10)
+assert.equal(catalogSizeCm({ ...product, approximateDimensions: '40 × 65 mm' }), 6.5)
+assert.deepEqual(filterCatalog([pricedProduct, unknownProduct], 'todos', '', { maxPrice: 50, maxSizeCm: 10 }), [pricedProduct])
+assert.deepEqual(filterCatalog([pricedProduct, unknownProduct], 'todos', '', { maxPrice: 49.89 }), [])
+assert.deepEqual(filterCatalog([pricedProduct, unknownProduct], 'todos', '', { maxSizeCm: 9.99 }), [])
+const header = renderToStaticMarkup(React.createElement((await import('../src/components/layout/Header')).Header, { cartCount: 0, onCartOpen: noop }))
+const footer = renderToStaticMarkup(React.createElement((await import('../src/components/layout/Footer')).Footer, { onOpenPolicy: noop }))
+for (const html of [header, footer]) assert(html.includes('https://www.instagram.com/studioil3d/'))
+const links = await import('../src/utils/whatsapp')
+const sampleLinks = [
+  [links.generateCartWhatsAppLink(restored, 'João', ''), 'Meu Orçamento'],
+  [links.generateFloatingWhatsAppLink(), 'Orçamento Rápido'],
+  [links.generateGeneralWhatsAppLink(), 'Contato Direto'],
+  [links.generateNotifyWhatsAppLink(product.name), product.name],
+  [links.generateAvailabilityWhatsAppLink(product.name), product.name],
+  [links.generatePartyWhatsAppLink(), 'Lembrancinhas e Festas'],
+  [links.generateCustomRequestWhatsAppLink({ name: 'Mário', idea: 'Ideia original', color: '', quantity: '', approximateDimensions: '', deadline: '' }), 'Ideia original'],
+]
+for (const [link, expected] of sampleLinks) {
+  const url = new URL(link)
+  assert.equal(url.origin, 'https://wa.me')
+  assert.equal(url.pathname, '/5511950455233')
+  assert(url.searchParams.get('text')?.includes(expected), 'WhatsApp link must preserve context')
+}
+const details = renderToStaticMarkup(React.createElement(ProductModal, {
+  product: { ...pricedProduct, careInstructions: 'Proteger de impacto', defectExchange: 'Política validada', productionLeadTime: 'Prazo validado' },
+  isOpen: true, onClose: noop, onAddToCart: noop, isInCart: false,
+}))
+assert(details.includes('Cuidados com a peça:') && details.includes('Troca em caso de defeito:') && details.includes('Tempo de produção:'))
+assert(!modal.includes('Cuidados com a peça:') && !modal.includes('Troca em caso de defeito:'))
+console.log('Passed: starting-price formatting, filters and missing-data handling, Instagram, commercial detail fields and all seven WhatsApp message routes.')

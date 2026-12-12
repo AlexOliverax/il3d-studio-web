@@ -1,3 +1,4 @@
+import { COMMERCIAL_TERMS } from '../../config/site'
 import './HowItWorksSection.css'
 
 const steps = [
@@ -65,6 +66,16 @@ export function HowItWorksSection() {
             </li>
           ))}
         </ol>
+        <div className="how-commercial" aria-label="Condições de encomenda">
+          {COMMERCIAL_TERMS.payment && <div><h3>Pagamento</h3><p>{COMMERCIAL_TERMS.payment}</p></div>}
+          {(COMMERCIAL_TERMS.typicalProduction || COMMERCIAL_TERMS.christmasOrderDeadline) && <div>
+            <h3>Prazo de produção</h3>
+            {COMMERCIAL_TERMS.typicalProduction && <p>{COMMERCIAL_TERMS.typicalProduction}</p>}
+            {COMMERCIAL_TERMS.christmasOrderDeadline && <p>{COMMERCIAL_TERMS.christmasOrderDeadline}</p>}
+          </div>}
+          <div><h3>Retirada e envio</h3><p>Retirada em Perus (São Paulo/SP) ou envio para todo o Brasil.
+            Frete e prazo de entrega são informados no orçamento, antes de confirmar o pedido.</p></div>
+        </div>
       </div>
     </section>
   )

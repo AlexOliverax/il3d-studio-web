@@ -98,3 +98,7 @@
   line-height: 1.6;
   max-width: none;
 }
+
+.how-commercial { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-top: 2rem; }
+.how-commercial > div { padding: 1.25rem; background: var(--color-surface); border: var(--border-width) solid var(--color-black); border-radius: var(--border-radius-md); }
+.how-commercial p { margin: .4rem 0 0; }

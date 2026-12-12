@@ -3,6 +3,7 @@ import { STATUS_LABELS } from '../../types'
 import { generateNotifyWhatsAppLink } from '../../utils/whatsapp'
 import { OptimizedImage } from './OptimizedImage'
 import { trackEvent } from '../../utils/analytics'
+import { catalogPriceLabel } from '../../utils/catalog'
 import './ProductCard.css'
 
 interface ProductCardProps {
@@ -28,6 +29,7 @@ export function ProductCard({
     approximateDimensions,
   } = product
 
+  const price = catalogPriceLabel(product)
   const isReal = image.type === 'REAL_PRODUCT'
   const isDevelopment = status === 'DEVELOPMENT'
   const isOrderable = status === 'AVAILABLE' || status === 'QUOTE_ONLY'
@@ -83,7 +85,7 @@ export function ProductCard({
       <div className="product-card__body">
         <div className="product-card__header-row">
           <span className={`status-tag status-tag--${status.toLowerCase()}`}>
-            {STATUS_LABELS[status]}
+            {price && status === 'QUOTE_ONLY' ? price : STATUS_LABELS[status]}
           </span>
           {approximateDimensions && (
             <span className="product-card__dim" title="Tamanho aproximado">
@@ -93,6 +95,7 @@ export function ProductCard({
         </div>
 
         <h3 className="product-card__name">{name}</h3>
+        {price && status !== 'QUOTE_ONLY' && <p><strong>{price}</strong></p>}
 
         <p className="product-card__description">
           {shortDescription || product.description}

@@ -13,9 +13,7 @@ npm ci
 npm run dev
 ```
 
-O WhatsApp usa a configuração em `src/config/site.ts`. Para substituí-la no
-build, configure `VITE_IL3D_WHATSAPP_NUMBER` com um número brasileiro válido
-(com DDI e DDD). Configurações inválidas usam o número padrão do estúdio.
+Todos os links de WhatsApp usam o número oficial definido em src/config/site.ts, sem sobrescrita de ambiente.
 Não inclua tokens ou credenciais no frontend.
 
 ## Verificação

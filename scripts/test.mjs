@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url'
 const output = await mkdtemp(join(tmpdir(), 'il3d-tests-'))
 try {
   await build({ configFile: false, logLevel: 'error',
-    define: { 'import.meta.env.VITE_IL3D_WHATSAPP_NUMBER': JSON.stringify(process.env.VITE_IL3D_WHATSAPP_NUMBER ?? ''), 'import.meta.env.DEV': 'false' },
+    define: { 'import.meta.env.DEV': 'false' },
     build: { target: 'node20', minify: false, outDir: output,
       lib: { entry: 'tests/regression.ts', formats: ['es'], fileName: () => 'regression.mjs' },
       rollupOptions: { external: ['node:assert/strict', 'node:fs', 'react', 'react-dom/server'] } },

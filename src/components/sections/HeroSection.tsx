@@ -1,4 +1,6 @@
 import { SITE_CONFIG } from '../../config/site'
+import { hueforgeProducts } from '../../data/hueforge'
+import { catalogPriceLabel } from '../../utils/catalog'
 import { OptimizedImage } from '../ui/OptimizedImage'
 import './HeroSection.css'
 
@@ -15,6 +17,9 @@ export function HeroSection({ onCatalogClick, onCustomClick }: HeroSectionProps)
   function handleCustom() {
     onCustomClick()
   }
+
+  const featured = hueforgeProducts.find(product => product.id === 'hue-001')
+  const featuredPrice = featured && catalogPriceLabel(featured)
 
   return (
     <section className="hero" aria-label="Seção principal — IL 3D Studio">
@@ -94,7 +99,7 @@ export function HeroSection({ onCatalogClick, onCustomClick }: HeroSectionProps)
                 <span className="showcase-detail__title">Arte para decorar e presentear</span>
                 <span className="showcase-detail__sub">Coleção própria da IL 3D Studio</span>
               </div>
-              <span className="showcase-tag">CONSULTE VALORES</span>
+              <span className="showcase-tag">{featuredPrice ?? 'CONSULTE VALORES'}</span>
             </div>
           </div>
         </div>

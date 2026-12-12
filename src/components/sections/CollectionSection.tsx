@@ -17,17 +17,24 @@ export function CollectionSection({ onAddToCart, onOpenDetails, isInCart }: Coll
   const [collection, setCollection] = useState<CatalogCollection>('todos')
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
+  const [priceLimit, setPriceLimit] = useState('')
+  const [sizeLimit, setSizeLimit] = useState('')
   const resultsRef = useRef<HTMLHeadingElement>(null)
   const ordered = [...products].sort((a, b) => Number(b.id.startsWith('natal-biscoito-')) - Number(a.id.startsWith('natal-biscoito-')))
-  const filtered = filterCatalog(ordered, collection, search)
+  const filtered = filterCatalog(ordered, collection, search, {
+    maxPrice: priceLimit ? Number(priceLimit) : undefined,
+    maxSizeCm: sizeLimit ? Number(sizeLimit) : undefined,
+  })
   const pages = Math.max(1, Math.ceil(filtered.length / CATALOG_PAGE_SIZE))
   const visible = filtered.slice((page - 1) * CATALOG_PAGE_SIZE, page * CATALOG_PAGE_SIZE)
-  const title = catalogCollections.find(item => item.id === collection)?.name ?? 'Todas as criações'
+  const title = search.trim() ? 'Resultados em todo o catálogo' : catalogCollections.find(item => item.id === collection)?.name ?? 'Todas as criações'
 
   function selectCollection(id: CatalogCollection) {
     flushSync(() => {
       setCollection(id)
       setSearch('')
+      setPriceLimit('')
+      setSizeLimit('')
       setPage(1)
     })
     scrollToResults()
@@ -64,11 +71,20 @@ export function CollectionSection({ onAddToCart, onOpenDetails, isInCart }: Coll
         <div className="catalog-toolbar">
           <button className={`filter-btn${collection === 'todos' ? ' is-active' : ''}`} aria-pressed={collection === 'todos'}
             aria-controls="catalog-results" onClick={() => selectCollection('todos')}>Ver todos ({products.length})</button>
-          <label className="catalog-search">Buscar nesta coleção
+          <label className="catalog-search">Buscar em todo o catálogo
             <input type="search" value={search} placeholder="Ex.: casinha, professora, Natal…"
-              onChange={event => { setSearch(event.target.value); setPage(1) }} />
+              onChange={event => { setSearch(event.target.value); setCollection('todos'); setPage(1) }} />
+          </label>
+          <label className="catalog-search catalog-limit">Preço inicial até (R$)
+            <input type="number" min="0.01" step="0.01" inputMode="decimal" placeholder="Qualquer preço"
+              value={priceLimit} onChange={event => { setPriceLimit(event.target.value); setPage(1) }} />
+          </label>
+          <label className="catalog-search catalog-limit">Maior dimensão até (cm)
+            <input type="number" min="0.1" step="0.1" inputMode="decimal" placeholder="Qualquer tamanho"
+              value={sizeLimit} onChange={event => { setSizeLimit(event.target.value); setPage(1) }} />
           </label>
         </div>
+        {(Number(priceLimit) > 0 || Number(sizeLimit) > 0) && <p className="catalog-count">Peças sem preço ou medida informados não aparecem no respectivo filtro.</p>}
         <div id="catalog-results">
           <h3 className="catalog-results-title" ref={resultsRef} tabIndex={-1}>{title}</h3>
           <p className="catalog-count" role="status">{filtered.length} {filtered.length === 1 ? 'produto encontrado' : 'produtos encontrados'}{filtered.length > 0 && ` · página ${page} de ${pages}`}</p>
@@ -80,7 +96,7 @@ export function CollectionSection({ onAddToCart, onOpenDetails, isInCart }: Coll
               </div>
             ))}
           </div>
-          {filtered.length === 0 && <div className="catalog-empty"><p>Nenhuma peça encontrada. Tente outro nome ou escolha uma coleção.</p>
+          {filtered.length === 0 && <div className="catalog-empty"><p>Nenhuma peça encontrada. Tente outro nome ou ajuste os filtros.</p>
             <button className="btn btn-outline" onClick={() => selectCollection('todos')}>Limpar busca e ver todos</button></div>}
           {pages > 1 && <nav className="catalog-pagination" aria-label="Páginas do catálogo">
             <button className="btn btn-outline btn-sm" disabled={page === 1} onClick={() => changePage(page - 1)}>← Anterior</button>

@@ -32,6 +32,12 @@ export interface Product {
   slug: string
   name: string
   category: ProductCategory
+  price?: number
+  startingPrice?: number
+  maxDimensionCm?: number
+  productionLeadTime?: string
+  careInstructions?: string
+  defectExchange?: string
   shortDescription: string
   description: string
   image: ProductImage

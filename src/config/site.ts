@@ -2,6 +2,16 @@
 // Configurações comerciais e institucionais — IL 3D Studio
 // ============================================================
 
+interface CommercialTerms {
+  payment?: string
+  typicalProduction?: string
+  christmasOrderDeadline?: string
+  whatsAppResponse?: string
+}
+
+// Preencher somente dados explicitamente aprovados para publicação.
+export const COMMERCIAL_TERMS: CommercialTerms = {}
+
 export const SITE_CONFIG = {
   name: 'IL 3D Studio',
   legalName: 'IL 3D Studio',
@@ -20,6 +30,7 @@ export const SITE_CONFIG = {
     defaultNumber: '5511950455233',
     displayNumber: '(11) 95045-5233',
   },
+  instagramUrl: 'https://www.instagram.com/studioil3d/',
   nav: [
     { label: 'Coleção', href: '#produtos' },
     { label: 'Personalizados', href: '#personalizados' },

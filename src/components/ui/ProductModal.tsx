@@ -6,6 +6,7 @@ import {
 } from '../../utils/whatsapp'
 import { OptimizedImage } from './OptimizedImage'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { catalogPriceLabel } from '../../utils/catalog'
 import './ProductModal.css'
 
 interface ProductModalProps {
@@ -105,7 +106,7 @@ export function ProductModal({
           <div className="product-modal__content">
             <div className="product-modal__status">
               <span className={`status-indicator status-indicator--${product.status.toLowerCase()}`}>
-                {STATUS_LABELS[product.status]}
+                {product.status === 'QUOTE_ONLY' && catalogPriceLabel(product) || STATUS_LABELS[product.status]}
               </span>
             </div>
 
@@ -113,6 +114,7 @@ export function ProductModal({
               {product.name}
             </h2>
 
+            {product.status !== 'QUOTE_ONLY' && catalogPriceLabel(product) && <p><strong>{catalogPriceLabel(product)}</strong></p>}
             <p className="product-modal__desc">{product.description}</p>
 
             <div className="product-modal__specs">
@@ -142,6 +144,16 @@ export function ProductModal({
                   </div>
                 </div>
               )}
+
+              {[
+                ['Tempo de produção:', product.productionLeadTime],
+                ['Cuidados com a peça:', product.careInstructions],
+                ['Troca em caso de defeito:', product.defectExchange],
+              ].map(([label, value]) => value && (
+                <div className="spec-item" key={label}>
+                  <span className="spec-label">{label}</span><span className="spec-value">{value}</span>
+                </div>
+              ))}
 
               {/* Informação sobre licença / autoria */}
               <div className="spec-item spec-item--license">

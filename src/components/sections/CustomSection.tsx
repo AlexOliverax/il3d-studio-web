@@ -5,6 +5,7 @@ import {
   generatePartyWhatsAppLink,
 } from '../../utils/whatsapp'
 import { trackEvent } from '../../utils/analytics'
+import { COMMERCIAL_TERMS } from '../../config/site'
 import './CustomSection.css'
 
 const initialForm: CustomRequestForm = {
@@ -256,6 +257,9 @@ export function CustomSection() {
               </p>
             </div>
 
+            {COMMERCIAL_TERMS.whatsAppResponse && <p className="form-note">
+              Tempo típico de resposta no WhatsApp: {COMMERCIAL_TERMS.whatsAppResponse}
+            </p>}
             <button type="submit" className="btn btn-primary btn-lg form-submit">
               <WhatsAppIcon />
               ENVIAR IDEIA VIA WHATSAPP
