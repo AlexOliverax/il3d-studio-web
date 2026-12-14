@@ -82,6 +82,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.christmas-order-notice {
+  padding: 0.625rem 1rem;
+  border-block: 1px solid var(--color-gray-mid);
+  background: var(--color-yellow-light);
+  color: var(--color-black);
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
 img, svg {
   display: block;
   max-width: 100%;

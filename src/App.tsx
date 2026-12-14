@@ -66,6 +66,10 @@ function App() {
 
       {/* Conteúdo principal */}
       <main id="main-content" tabIndex={-1}>
+        <p className="christmas-order-notice">
+          <strong>Pedidos de Natal:</strong> envio até 16/12 · retirada em Perus até 20/12
+        </p>
+
         {/* Coleção confirmada pelo estúdio */}
         <HeroSection
           onCatalogClick={() => scrollToSection('produtos')}
