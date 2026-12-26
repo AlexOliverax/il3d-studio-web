@@ -1,5 +1,14 @@
 # Validação — Gestão v1
 
+## Revalidação de 26/12/2026
+
+Base de código `1e2d792`, com dados de teste temporários. Execução local nova de `python -m pytest management/tests -q`: 93 aprovados e 1 ignorado. Execução de `management/tests/browser_flow.py -q`: 4 aprovados em Chromium, cobrindo desktop e celular. Esses resultados são locais, separados das execuções anteriores de CI.
+
+Esta execução confirma os testes versionados e os fluxos de aprovação humana com dados sintéticos. A implementação de TOTP para homologação está no código. Recuperação de acesso, segundo fator na aprovação conforme o plano de produção, integração nos runtimes reais, HTTPS/VPN nos dispositivos finais e exportação imutável da auditoria ainda exigem conclusão e evidências próprias.
+
+Os resultados abaixo são o registro histórico de 18/10 e não representam uma inspeção atual do servidor. Para MFA e HTTPS, consultar também os comentários posteriores no PR #2 e o plano de segurança atualizado.
+
+
 Data: 2026-10-18. Base: `02b604a`. Branch: `feat/gestao-v1`.
 Todos os dados usados são sintéticos; nenhum dado real foi importado. Bancos de teste são temporários; o kit fictício de homologação está preservado em diretório privado fora do Git, sem serviço iniciado.
 
