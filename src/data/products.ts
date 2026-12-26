@@ -2,13 +2,16 @@ import type { Product } from '../types'
 import { hueforgeProducts } from './hueforge'
 import { portaFotosProducts } from './natalPortaFotos'
 import { felizAnoNovoProducts } from './felizAnoNovo'
+import { chaveiroAbridor } from './chaveiroAbridor'
 
 export const products: Product[] = [
+chaveiroAbridor,
 ...felizAnoNovoProducts,
 {
   id: 'sunset-arcade',
   slug: 'suporte-dualsense-sunset-arcade',
   name: 'Sunset Arcade — Suporte para DualSense',
+  price: 59.90,
   category: 'UTILIDADES',
   shortDescription: 'Suporte de mesa com painel tropical em pink e amarelo. R$ 59,90 por unidade. Consulte a disponibilidade.',
   description: 'Dê um lugar ao seu controle no setup com um painel retrô de pôr do sol e coqueiro. Preço de referência de R$ 59,90 por suporte. Imagem ilustrativa. Controle vendido separadamente. Consulte pelo WhatsApp a disponibilidade, o prazo e o frete.',

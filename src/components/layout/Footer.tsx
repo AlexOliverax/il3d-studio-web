@@ -85,6 +85,8 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                 <WhatsAppIcon />
                 {SITE_CONFIG.whatsapp.displayNumber}
               </a>
+              <a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer"
+                className="btn btn-secondary btn-sm">Instagram @studioil3d</a>
 
 
             </div>

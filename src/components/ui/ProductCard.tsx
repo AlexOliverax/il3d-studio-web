@@ -3,6 +3,7 @@ import { STATUS_LABELS } from '../../types'
 import { generateNotifyWhatsAppLink } from '../../utils/whatsapp'
 import { OptimizedImage } from './OptimizedImage'
 import { trackEvent } from '../../utils/analytics'
+import { catalogPriceLabel } from '../../utils/catalog'
 import './ProductCard.css'
 
 interface ProductCardProps {
@@ -28,6 +29,7 @@ export function ProductCard({
     approximateDimensions,
   } = product
 
+  const price = catalogPriceLabel(product)
   const isReal = image.type === 'REAL_PRODUCT'
   const isDevelopment = status === 'DEVELOPMENT'
   const isOrderable = status === 'AVAILABLE' || status === 'QUOTE_ONLY'
@@ -60,7 +62,7 @@ export function ProductCard({
           width={image.width || 800}
           height={image.height || 600}
           type={image.type}
-          aspectRatio={product.image.type === 'PROMOTIONAL' ? '1229/1536' : product.category === 'HUEFORGE' ? '1043/1536' : '4/3'}
+          aspectRatio={image.width && image.height ? `${image.width}/${image.height}` : '4/3'}
         />
 
         {/* Badges superiores */}
@@ -102,8 +104,8 @@ export function ProductCard({
           {shortDescription || product.description}
         </p>
 
-        {product.price !== undefined && (
-          <p className="product-card__price"><strong>{product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong> por unidade</p>
+        {price && (
+          <p className="product-card__price"><strong>{price}</strong>{product.startingPrice === undefined && ' por unidade'}</p>
         )}
 
         {/* Cores disponíveis prévias */}

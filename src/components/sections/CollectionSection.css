@@ -200,3 +200,10 @@
   .catalog-toolbar { align-items: stretch; flex-direction: column; }
   .catalog-toolbar > button { align-self: flex-start; }
 }
+
+.catalog-toolbar { flex-wrap: wrap; }
+.catalog-toolbar .catalog-search { min-width: 12rem; }
+.catalog-toolbar .catalog-limit { flex: 0 1 12rem; font-weight: 700; }
+@media (max-width: 600px) {
+  .catalog-toolbar .catalog-search, .catalog-toolbar .catalog-limit { flex: auto; min-width: 0; }
+}

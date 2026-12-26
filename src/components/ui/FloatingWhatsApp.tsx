@@ -18,7 +18,7 @@ export function FloatingWhatsApp({ raised = false }: { raised?: boolean }) {
         rel="noopener noreferrer"
         className="floating-whatsapp-btn"
         onClick={handleClick}
-        aria-label="Tirar dúvidas pelo WhatsApp com a IL 3D Studio"
+        aria-label="Solicitar orçamento rápido no WhatsApp da IL 3D Studio"
       >
         <WhatsAppIcon />
         <span className="floating-whatsapp-text">Orçamento Rápido</span>

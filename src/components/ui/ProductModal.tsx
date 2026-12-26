@@ -6,6 +6,7 @@ import {
 } from '../../utils/whatsapp'
 import { OptimizedImage } from './OptimizedImage'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { catalogPriceLabel } from '../../utils/catalog'
 import './ProductModal.css'
 
 interface ProductModalProps {
@@ -27,6 +28,7 @@ export function ProductModal({
 
   if (!isOpen || !product) return null
 
+  const price = catalogPriceLabel(product)
   const isReal = product.image.type === 'REAL_PRODUCT'
   const isDevelopment = product.status === 'DEVELOPMENT'
   const isQuoteOnly = product.status === 'QUOTE_ONLY'
@@ -60,7 +62,7 @@ export function ProductModal({
               height={product.image.height || 600}
               type={product.image.type}
               priority={true}
-              aspectRatio={product.image.type === 'PROMOTIONAL' ? '1229/1536' : product.category === 'HUEFORGE' ? '1043/1536' : '4/3'}
+              aspectRatio={product.image.width && product.image.height ? `${product.image.width}/${product.image.height}` : '4/3'}
               className="product-modal__img"
             />
             {product.image.type !== 'REAL_PRODUCT' && (
@@ -95,7 +97,8 @@ export function ProductModal({
               <div className="product-modal__gallery">
                 {product.gallery.map((image) => (
                   <OptimizedImage key={image.src} src={image.src} alt={image.alt}
-                    width={image.width} height={image.height} type={image.type} aspectRatio="1/1" />
+                    width={image.width} height={image.height} type={image.type}
+                    aspectRatio={image.width && image.height ? `${image.width}/${image.height}` : '1/1'} />
                 ))}
               </div>
             )}
@@ -115,8 +118,8 @@ export function ProductModal({
 
             <p className="product-modal__desc">{product.description}</p>
 
-            {product.price !== undefined && (
-              <p><strong>{product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong> por unidade</p>
+            {price && (
+              <p><strong>{price}</strong>{product.startingPrice === undefined && ' por unidade'}</p>
             )}
             <div className="product-modal__specs">
               {product.approximateDimensions && (
@@ -145,6 +148,16 @@ export function ProductModal({
                   </div>
                 </div>
               )}
+
+              {[
+                ['Tempo de produção:', product.productionLeadTime],
+                ['Cuidados com a peça:', product.careInstructions],
+                ['Troca em caso de defeito:', product.defectExchange],
+              ].map(([label, value]) => value && (
+                <div className="spec-item" key={label}>
+                  <span className="spec-label">{label}</span><span className="spec-value">{value}</span>
+                </div>
+              ))}
 
               {/* Informação sobre licença / autoria */}
               <div className="spec-item spec-item--license">
