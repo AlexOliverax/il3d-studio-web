@@ -1,9 +1,10 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { useCart } from './hooks/useCart'
 import type { Product } from './types'
 import { Header } from './components/layout/Header'
 import { Footer } from './components/layout/Footer'
 import { HeroSection } from './components/sections/HeroSection'
+import { AnjosCollectionSection } from './components/sections/AnjosCollectionSection'
 import { CollectionSection } from './components/sections/CollectionSection'
 import { HowItWorksSection } from './components/sections/HowItWorksSection'
 import { CustomSection } from './components/sections/CustomSection'
@@ -54,6 +55,12 @@ function App() {
     }
   }
 
+  useEffect(() => {
+    if (!window.location.hash) return
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    window.requestAnimationFrame(() => scrollToSection(id))
+  }, [])
+
   return (
     <ErrorBoundary>
       {/* Skip link acessibilidade WCAG AA */}
@@ -78,6 +85,8 @@ function App() {
           onOpenDetails={handleOpenDetails}
           isInCart={isInCart}
         />
+
+        <AnjosCollectionSection />
 
         {/* 3. Peças Personalizadas e Festa & Eventos */}
         <CustomSection />

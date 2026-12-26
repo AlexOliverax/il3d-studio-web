@@ -30,6 +30,10 @@
   right: -50px;
 }
 
+@media (min-width: 481px) and (max-width: 991px) {
+  .hero-blob--pink { right: -110px; }
+}
+
 .hero-blob--yellow {
   width: 340px;
   height: 340px;
@@ -217,6 +221,14 @@
 .hero-visual { min-width: 0; }
 @media (max-width: 480px) {
   .hero { padding-top: 2.5rem; }
-  .hero-headline { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .hero-headline {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+    overflow-wrap: anywhere;
+  }
+  .hero-headline__accent {
+    display: inline;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
   .hero-ctas .btn { width: 100%; }
 }

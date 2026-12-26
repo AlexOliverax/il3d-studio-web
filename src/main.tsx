@@ -1,3 +1,4 @@
+import { trackEvent } from './utils/analytics'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -11,3 +12,5 @@ createRoot(rootEl).render(
     <App />
   </StrictMode>,
 )
+
+trackEvent({ name: 'page_view', payload: {} })

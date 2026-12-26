@@ -58,3 +58,12 @@ export function filterCatalog(products: Product[], collection: CatalogCollection
       && (!positive(filters.maxSizeCm) || (size !== undefined && size <= filters.maxSizeCm))
   })
 }
+
+export function groupCatalogProducts(items: Product[]): Product[][] {
+  const groups = new Map<string, Product[]>()
+  for (const product of items) {
+    const key = product.variantGroup ?? product.id
+    groups.set(key, [...(groups.get(key) ?? []), product])
+  }
+  return [...groups.values()]
+}

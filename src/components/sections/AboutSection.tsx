@@ -12,8 +12,7 @@ export function AboutSection() {
             Em São Paulo, transformamos ideias em peças por meio da impressão 3D.</p>
           <p className="about-text">Nossa coleção cristã em HueForge é uma criação própria do estúdio.
             Também avaliamos projetos personalizados e a impressão de arquivos enviados por você.</p>
-          <p className="about-text">Produzimos com a Bambu Lab A1 e sistema multicolor.
-            O material, as cores, o acabamento e o prazo são definidos de acordo com cada projeto.</p>
+          <p className="about-text">O material, as cores, o acabamento e o prazo são definidos de acordo com cada projeto.</p>
         </div>
         <div className="about-brand-card" aria-label="IL: Isadora e Luísa">
           <img

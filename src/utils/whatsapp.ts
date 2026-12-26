@@ -1,8 +1,9 @@
+import { acquisitionSource } from './analytics'
 import type { CartItem, CustomRequestForm } from '../types'
 import { SITE_CONFIG } from '../config/site'
 
 function encodeMessage(text: string): string {
-  return encodeURIComponent(text.trim())
+  return encodeURIComponent(`${text.trim()}\n[Canal de chegada: ${acquisitionSource()}]`)
 }
 
 // ============================================================

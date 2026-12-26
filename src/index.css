@@ -400,10 +400,20 @@ section[id] { scroll-margin-top: 80px; }
   :root { --section-padding: 3.5rem 0; }
   .header-inner { gap: .5rem; }
   .header-actions { gap: .5rem; }
-  .header-cart-btn > span:not(.cart-badge) { display: none; }
+  .header-cart-btn > span:not(.cart-badge),
+  .header-cart-btn span:not(.cart-badge) { display: none !important; }
   .header-cart-btn { min-width: 44px; min-height: 44px; }
   .header-hamburger { width: 44px; height: 44px; }
   .hero-trust { grid-template-columns: 1fr; }
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .pill-tag {
+    max-width: 100%;
+    white-space: normal;
+  }
 }
 @media (min-width: 992px) and (max-width: 1199px) {
   .header-whatsapp-btn { display: none; }

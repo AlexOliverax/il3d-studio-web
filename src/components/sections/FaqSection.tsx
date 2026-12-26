@@ -12,7 +12,7 @@ export function FaqSection() {
     if (isOpening) {
       trackEvent({
         name: 'faq_open',
-        payload: { questionIndex: index, question: faqList[index].question },
+        payload: { questionId: faqList[index].id, questionIndex: index, question: faqList[index].question },
       })
     }
   }

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
 import './PolicyModal.css'
 
@@ -10,6 +11,7 @@ interface PolicyModalProps {
 }
 
 export function PolicyModal({ type, isOpen, onClose }: PolicyModalProps) {
+  const [metricsOff, setMetricsOff] = useState(() => localStorage.getItem('il3d_metrics_off') === '1')
   const modalRef = useFocusTrap<HTMLDivElement>({ isOpen, onClose })
 
   if (!isOpen || !type) return null
@@ -59,15 +61,17 @@ export function PolicyModal({ type, isOpen, onClose }: PolicyModalProps) {
               </p>
               <h3>3. Armazenamento Local (localStorage)</h3>
               <p>
-                Utilizamos o armazenamento local do seu próprio navegador exclusivamente para manter
+                Utilizamos o armazenamento local do seu próprio navegador para manter
                 os itens que você adicionou ao seu orçamento enquanto navega pelo site. Esses dados
-                ficam salvos apenas no seu dispositivo.
+                ficam salvos apenas no seu dispositivo. Sua preferência de medição também é guardada localmente.
               </p>
               <h3>4. Métricas e Melhorias</h3>
               <p>
-                Podemos coletar métricas anônimas de visitação para avaliar quais modelos despertam
-                maior interesse, sem cruzamento com identidades civis ou venda de dados a terceiros.
+                Medimos visitas, produtos consultados e cliques no orçamento e WhatsApp em nosso servidor. Não enviamos nomes, telefones, textos de formulário, IPs ou URLs completas ao banco de métricas. Um identificador temporário por aba permite contar sessões, não pessoas. Os eventos são mantidos por até 90 dias. Respeitamos Do Not Track e Global Privacy Control. A origem da visita pode acompanhar a mensagem de orçamento no WhatsApp.
               </p>
+              <button type="button" className="btn btn-outline" onClick={() => {
+                const next = !metricsOff; localStorage.setItem('il3d_metrics_off', next ? '1' : '0'); setMetricsOff(next)
+              }}>{metricsOff ? 'Permitir medição de navegação' : 'Desativar medição de navegação'}</button>
             </>
           ) : (
             <>

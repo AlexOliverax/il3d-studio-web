@@ -11,6 +11,8 @@ interface ProductCardProps {
   onAddToCart: (product: Product) => void
   onOpenDetails: (product: Product) => void
   isInCart: boolean
+  variants?: Product[]
+  onVariantChange?: (id: string) => void
 }
 
 export function ProductCard({
@@ -18,6 +20,8 @@ export function ProductCard({
   onAddToCart,
   onOpenDetails,
   isInCart,
+  variants,
+  onVariantChange,
 }: ProductCardProps) {
   const {
     name,
@@ -62,7 +66,7 @@ export function ProductCard({
           width={image.width || 800}
           height={image.height || 600}
           type={image.type}
-          aspectRatio={image.width && image.height ? `${image.width}/${image.height}` : '4/3'}
+          aspectRatio={product.image.width && product.image.height ? `${product.image.width}/${product.image.height}` : '4/3'}
         />
 
         {/* Badges superiores */}
@@ -72,9 +76,7 @@ export function ProductCard({
               ● FOTO REAL
             </span>
           ) : image.type === 'PROMOTIONAL' ? (
-            <span className="card-badge card-badge--concept">
-              ◐ IMAGEM ILUSTRATIVA
-            </span>
+            <span className="card-badge card-badge--concept">◐ IMAGEM ILUSTRATIVA</span>
           ) : null}
 
           {customizable && (
@@ -89,7 +91,7 @@ export function ProductCard({
       <div className="product-card__body">
         <div className="product-card__header-row">
           <span className={`status-tag status-tag--${status.toLowerCase()}`}>
-            {STATUS_LABELS[status]}
+            {!!price && status === 'QUOTE_ONLY' ? 'PREÇO DE REFERÊNCIA' : STATUS_LABELS[status]}
           </span>
           {approximateDimensions && (
             <span className="product-card__dim" title="Tamanho aproximado">
@@ -104,10 +106,24 @@ export function ProductCard({
           {shortDescription || product.description}
         </p>
 
+        {variants && variants.length > 1 && (
+          <label className="product-card__variant" onClick={event => event.stopPropagation()}>
+            Tamanho
+            <select value={product.id} onChange={event => onVariantChange?.(event.target.value)}>
+              {variants.map(item => <option key={item.id} value={item.id}>
+                {item.variantLabel} — {item.price?.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+              </option>)}
+            </select>
+          </label>
+        )}
+
         {price && (
           <p className="product-card__price"><strong>{price}</strong>{product.startingPrice === undefined && ' por unidade'}</p>
         )}
 
+        {status === 'QUOTE_ONLY' && product.price !== undefined && (
+          <p className="product-card__description">Valor de referência. Personalização, disponibilidade, prazo e frete confirmados no orçamento.</p>
+        )}
         {/* Cores disponíveis prévias */}
         {availableColors && availableColors.length > 0 && (
           <div className="product-card__colors" aria-label="Cores disponíveis">

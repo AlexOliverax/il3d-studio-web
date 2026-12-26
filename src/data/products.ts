@@ -1,31 +1,30 @@
+import { chaveiroAbridor } from './chaveiroAbridor'
+import { felizAnoNovoProducts } from './felizAnoNovo'
+import { portaFotosProducts } from './natalPortaFotos'
 import type { Product } from '../types'
 import { hueforgeProducts } from './hueforge'
-import { portaFotosProducts } from './natalPortaFotos'
-import { felizAnoNovoProducts } from './felizAnoNovo'
-import { chaveiroAbridor } from './chaveiroAbridor'
 
-export const products: Product[] = [
-chaveiroAbridor,
+export const products: Product[] = [chaveiroAbridor,
 ...felizAnoNovoProducts,
 {
   id: 'sunset-arcade',
   slug: 'suporte-dualsense-sunset-arcade',
   name: 'Sunset Arcade — Suporte para DualSense',
-  price: 59.90,
   category: 'UTILIDADES',
-  shortDescription: 'Suporte de mesa com painel tropical em pink e amarelo. R$ 59,90 por unidade. Consulte a disponibilidade.',
-  description: 'Dê um lugar ao seu controle no setup com um painel retrô de pôr do sol e coqueiro. Preço de referência de R$ 59,90 por suporte. Imagem ilustrativa. Controle vendido separadamente. Consulte pelo WhatsApp a disponibilidade, o prazo e o frete.',
+  price: 59.90,
+  shortDescription: 'Suporte de mesa com painel tropical em pink e amarelo. Consulte a disponibilidade.',
+  description: 'Dê um lugar ao seu controle no setup com um painel retrô de pôr do sol e coqueiro. Preço de referência por suporte. Imagem ilustrativa. Controle vendido separadamente. Consulte pelo WhatsApp a disponibilidade, o prazo e o frete.',
   image: {
     src: '/images/sunset-arcade.jpg',
     alt: 'Prévia do suporte Sunset Arcade com painel tropical e controle DualSense apoiado',
-    type: 'DIGITAL_RENDER',
+    type: 'PROMOTIONAL',
     width: 849,
     height: 887,
   },
   gallery: [{
     src: '/images/banner-sunset-arcade.jpg',
     alt: 'Banner Sunset Arcade da IL 3D Studio',
-    type: 'DIGITAL_RENDER',
+    type: 'PROMOTIONAL',
     width: 1774,
     height: 887,
   }],
@@ -37,10 +36,7 @@ chaveiroAbridor,
   licenseStatus: 'ORIGINAL',
   creator: 'IL 3D Studio',
   accentColor: '#FF007D',
-},
-...hueforgeProducts,
-...portaFotosProducts,
-{
+}, {
   id: 'natal-pote-biscoito',
   slug: 'pote-natalino-biscoito',
   name: 'Pote natalino com tampa — Biscoito',
@@ -63,11 +59,14 @@ chaveiroAbridor,
   licenseStatus: 'PENDING_LICENSE',
   accentColor: '#147D43',
 },
+
 ...([
   { id: 'natal-arvore-mini-5cm', slug: 'arvore-natal-articulada-mini-5cm', name: 'Árvore de Natal articulada — Mini 5 cm', price: 29.90, approximateDimensions: '5 cm de altura' },
   { id: 'natal-arvore-maior', slug: 'arvore-natal-articulada-maior', name: 'Árvore de Natal articulada — Versão maior', price: 49.90 },
 ].map((variant): Product => ({
   ...variant,
+  variantGroup: 'natal-arvore-articulada',
+  variantLabel: variant.name.split(' — ')[1],
   category: 'ARTICULADOS',
   shortDescription: 'Decoração de Natal articulada impressa em 3D. Produção sob encomenda.',
   description: 'Árvore de Natal articulada impressa em 3D, com gorro natalino e detalhes coloridos. Preço por unidade. Imagem ilustrativa fornecida pelo estúdio com os dois tamanhos; os pedestais da composição não fazem parte da oferta. Consulte pelo WhatsApp o prazo de produção, o frete e os detalhes da encomenda.',
@@ -85,6 +84,8 @@ chaveiroAbridor,
   licenseStatus: 'PENDING_LICENSE',
   accentColor: '#147D43',
 }))),
+...hueforgeProducts,
+...portaFotosProducts,
 {
   "id": "natal-kit-6",
   "slug": "kit-6-enfeites-natal-petg",

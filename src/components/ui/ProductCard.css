@@ -181,3 +181,6 @@
   .product-card__actions { flex-wrap: wrap; }
   .product-card__btn-notify { flex-basis: 100%; white-space: normal; text-align: center; }
 }
+
+.product-card__variant { display: grid; gap: .4rem; font-weight: 700; }
+.product-card__variant select { width: 100%; min-width: 0; padding: .7rem; font: inherit; font-size: .9rem; border: 2px solid var(--color-black); border-radius: .5rem; background: var(--color-surface); color: var(--color-black); }

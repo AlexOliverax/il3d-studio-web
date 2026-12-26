@@ -12,7 +12,7 @@ export type ProductCategory =
   | 'FIDGETS'
   | 'UTILIDADES'
 
-export type ImageType = 'CONCEPT' | 'PROTOTYPE' | 'REAL_PRODUCT' | 'PROMOTIONAL' | 'DIGITAL_RENDER'
+export type ImageType = 'CONCEPT' | 'PROTOTYPE' | 'REAL_PRODUCT' | 'DIGITAL_RENDER' | 'PROMOTIONAL'
 
 export type LicenseStatus =
   | 'ORIGINAL' // criação original/modelagem própria IL 3D Studio
@@ -32,7 +32,6 @@ export interface Product {
   slug: string
   name: string
   category: ProductCategory
-  price?: number
   startingPrice?: number
   maxDimensionCm?: number
   productionLeadTime?: string
@@ -48,6 +47,10 @@ export interface Product {
     caption: string
     captions?: string
   }
+  price?: number
+  variantGroup?: string
+  variantLabel?: string
+  estimatedUnitPrice?: number
   status: ProductStatus
   customizable: boolean
   availableColors: string[]

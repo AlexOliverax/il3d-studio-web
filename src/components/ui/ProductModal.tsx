@@ -97,8 +97,7 @@ export function ProductModal({
               <div className="product-modal__gallery">
                 {product.gallery.map((image) => (
                   <OptimizedImage key={image.src} src={image.src} alt={image.alt}
-                    width={image.width} height={image.height} type={image.type}
-                    aspectRatio={image.width && image.height ? `${image.width}/${image.height}` : '1/1'} />
+                    width={image.width} height={image.height} type={image.type} aspectRatio={image.width && image.height ? `${image.width}/${image.height}` : '1/1'} />
                 ))}
               </div>
             )}
@@ -108,7 +107,7 @@ export function ProductModal({
           <div className="product-modal__content">
             <div className="product-modal__status">
               <span className={`status-indicator status-indicator--${product.status.toLowerCase()}`}>
-                {STATUS_LABELS[product.status]}
+                {product.status === 'QUOTE_ONLY' && catalogPriceLabel(product) ? 'PREÇO DE REFERÊNCIA' : STATUS_LABELS[product.status]}
               </span>
             </div>
 
@@ -121,6 +120,7 @@ export function ProductModal({
             {price && (
               <p><strong>{price}</strong>{product.startingPrice === undefined && ' por unidade'}</p>
             )}
+
             <div className="product-modal__specs">
               {product.approximateDimensions && (
                 <div className="spec-item">

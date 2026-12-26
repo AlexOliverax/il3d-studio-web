@@ -36,14 +36,14 @@ export function HeroSection({ onCatalogClick, onCustomClick }: HeroSectionProps)
 
           {/* Headline principal */}
           <h1 className="hero-headline">
-            ARTE, FÉ E IDEIAS.<br />
-            <span className="hero-headline__accent">CAMADA POR CAMADA.</span>
+            IMPRESSÃO 3D<br />
+            <span className="hero-headline__accent">PARA PRESENTEAR, PERSONALIZAR E DECORAR.</span>
           </h1>
 
           {/* Subtítulo */}
           <p className="hero-subtitle">
-            Conheça nossa coleção cristã em HueForge e conte sua ideia de impressão 3D.
-            Peças feitas sob demanda em São Paulo, com atendimento direto pelo WhatsApp.
+            Produtos autorais, peças personalizadas e itens para festas, empresas e colecionadores.
+            Produção sob demanda em São Paulo, com atendimento direto pelo WhatsApp.
           </p>
 
           {/* CTAs */}
@@ -78,7 +78,7 @@ export function HeroSection({ onCatalogClick, onCustomClick }: HeroSectionProps)
         <div className="hero-visual" aria-label="Vitrine de produtos do IL 3D Studio">
           <div className="hero-showcase-card">
             <div className="hero-showcase-card__badge">
-              <span>COLEÇÃO CRISTÃ • HUEFORGE</span>
+              <span>UMA DAS NOSSAS COLEÇÕES</span>
             </div>
             
             <div className="hero-showcase-card__image-container">
