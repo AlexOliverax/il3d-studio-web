@@ -56,6 +56,7 @@ export function Header({ cartCount, onCartOpen }: HeaderProps) {
                 </a>
               </li>
             ))}
+            <li><a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer" className="header-nav__link">Instagram</a></li>
           </ul>
         </nav>
 
@@ -124,6 +125,8 @@ export function Header({ cartCount, onCartOpen }: HeaderProps) {
                   </a>
                 </li>
               ))}
+              <li><a href={SITE_CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer"
+                className="mobile-menu__link" onClick={() => setMenuOpen(false)}>Instagram @studioil3d</a></li>
               <li className="mobile-menu__actions">
                 <button
                   className="btn btn-primary btn-lg mobile-menu__cart"

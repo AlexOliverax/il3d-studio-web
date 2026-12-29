@@ -1,15 +1,6 @@
 import type { CartItem, CustomRequestForm } from '../types'
 import { SITE_CONFIG } from '../config/site'
 
-function getWhatsAppNumber(): string {
-  const envNumber = import.meta.env.VITE_IL3D_WHATSAPP_NUMBER as string | undefined
-  const digits = envNumber?.replace(/\D/g, '') ?? ''
-  if (/^55[1-9]\d{9,10}$/.test(digits) && digits !== '5511999999999') {
-    return digits
-  }
-  return SITE_CONFIG.whatsapp.defaultNumber
-}
-
 function encodeMessage(text: string): string {
   return encodeURIComponent(text.trim())
 }
@@ -22,7 +13,7 @@ export function generateCartWhatsAppLink(
   customerName: string,
   globalNotes: string
 ): string {
-  const number = getWhatsAppNumber()
+  const number = SITE_CONFIG.whatsapp.defaultNumber
 
   const itemLines = items
     .map((item, idx) => {
@@ -55,7 +46,7 @@ Por favor, me informe a estimativa de prazo, valores e opções de acabamento/re
 // Gera link WhatsApp para formulário de pedido personalizado
 // ============================================================
 export function generateCustomRequestWhatsAppLink(form: CustomRequestForm): string {
-  const number = getWhatsAppNumber()
+  const number = SITE_CONFIG.whatsapp.defaultNumber
 
   const message = `Olá, IL 3D Studio! ✨
 
@@ -80,7 +71,7 @@ Tenho uma ideia de peça personalizada e gostaria de um orçamento:
 // Gera link WhatsApp para "Consultar Disponibilidade / Orçamento de Peça"
 // ============================================================
 export function generateAvailabilityWhatsAppLink(productName: string): string {
-  const number = getWhatsAppNumber()
+  const number = SITE_CONFIG.whatsapp.defaultNumber
 
   const message = `Olá, IL 3D Studio! 👋
 Gostaria de solicitar um orçamento para a peça *${productName}*.
@@ -96,14 +87,14 @@ Poderia me informar valores, cores disponíveis e prazo de produção?
 // Gera link WhatsApp para "Quero Ser Avisado" (em desenvolvimento)
 // ============================================================
 export function generateNotifyWhatsAppLink(productName: string): string {
-  const number = getWhatsAppNumber()
+  const number = SITE_CONFIG.whatsapp.defaultNumber
 
   const message = `Olá, IL 3D Studio! 👋
-Vi que o modelo *${productName}* está em desenvolvimento no catálogo.
-Gostaria de ser avisado(a) assim que o protótipo for validado e estiver disponível para encomenda! 🙌
+Gostei do modelo *${productName}* no catálogo.
+Podem me informar a disponibilidade, as opções e o prazo?
 
 ---
-[Origem: Desenvolvimento — ${productName}]`
+[Origem: Catálogo — ${productName}]`
 
   return `https://wa.me/${number}?text=${encodeMessage(message)}`
 }
@@ -112,7 +103,7 @@ Gostaria de ser avisado(a) assim que o protótipo for validado e estiver dispon�
 // Gera link WhatsApp para orçamento de festa / lembrancinhas
 // ============================================================
 export function generatePartyWhatsAppLink(): string {
-  const number = getWhatsAppNumber()
+  const number = SITE_CONFIG.whatsapp.defaultNumber
 
   const message = `Olá, IL 3D Studio! 🎉
 Gostaria de pedir um orçamento para lembrancinhas, brindes ou decoração para evento/festa.
@@ -128,13 +119,13 @@ Poderia me explicar prazos para produção em quantidade e modelos disponíveis?
 // Gera link WhatsApp para botão flutuante rápido
 // ============================================================
 export function generateFloatingWhatsAppLink(): string {
-  const number = getWhatsAppNumber()
+  const number = SITE_CONFIG.whatsapp.defaultNumber
 
   const message = `Olá, IL 3D Studio! 👋
-Estou visitando o site e gostaria de tirar uma dúvida sobre impressão 3D sob demanda.
+Gostaria de pedir um orçamento rápido para uma peça impressa em 3D.
 
 ---
-[Origem: Botão Flutuante Site]`
+[Origem: Orçamento Rápido]`
 
   return `https://wa.me/${number}?text=${encodeMessage(message)}`
 }
@@ -143,7 +134,7 @@ Estou visitando o site e gostaria de tirar uma dúvida sobre impressão 3D sob d
 // Gera link WhatsApp para contato geral (Header / Footer)
 // ============================================================
 export function generateGeneralWhatsAppLink(): string {
-  const number = getWhatsAppNumber()
+  const number = SITE_CONFIG.whatsapp.defaultNumber
 
   const message = `Olá, IL 3D Studio! 👋
 Gostaria de mais informações sobre serviços de impressão 3D e orçamento.

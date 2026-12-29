@@ -3,6 +3,7 @@ import { STATUS_LABELS } from '../../types'
 import { generateNotifyWhatsAppLink } from '../../utils/whatsapp'
 import { OptimizedImage } from './OptimizedImage'
 import { trackEvent } from '../../utils/analytics'
+import { catalogPriceLabel } from '../../utils/catalog'
 import './ProductCard.css'
 
 interface ProductCardProps {
@@ -26,9 +27,9 @@ export function ProductCard({
     customizable,
     availableColors,
     approximateDimensions,
-    developmentNote,
   } = product
 
+  const price = catalogPriceLabel(product)
   const isReal = image.type === 'REAL_PRODUCT'
   const isDevelopment = status === 'DEVELOPMENT'
   const isOrderable = status === 'AVAILABLE' || status === 'QUOTE_ONLY'
@@ -61,7 +62,7 @@ export function ProductCard({
           width={image.width || 800}
           height={image.height || 600}
           type={image.type}
-          aspectRatio={product.image.type === 'PROMOTIONAL' ? '1229/1536' : product.category === 'HUEFORGE' ? '1043/1536' : '4/3'}
+          aspectRatio={image.width && image.height ? `${image.width}/${image.height}` : '4/3'}
         />
 
         {/* Badges superiores */}
@@ -70,11 +71,11 @@ export function ProductCard({
             <span className="card-badge card-badge--real" title="Fotografia real da peça física produzida no estúdio">
               ● FOTO REAL
             </span>
-          ) : (
+          ) : image.type === 'PROMOTIONAL' ? (
             <span className="card-badge card-badge--concept">
-              ◐ {image.type === 'PROMOTIONAL' ? 'IMAGEM ILUSTRATIVA' : 'CONCEITO'}
+              ◐ IMAGEM ILUSTRATIVA
             </span>
-          )}
+          ) : null}
 
           {customizable && (
             <span className="card-badge card-badge--custom">
@@ -103,8 +104,8 @@ export function ProductCard({
           {shortDescription || product.description}
         </p>
 
-        {product.price !== undefined && (
-          <p className="product-card__price"><strong>{product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong> por unidade</p>
+        {price && (
+          <p className="product-card__price"><strong>{price}</strong>{product.startingPrice === undefined && ' por unidade'}</p>
         )}
 
         {/* Cores disponíveis prévias */}
@@ -113,13 +114,6 @@ export function ProductCard({
             <span className="colors-label">Cores:</span>
             <span className="colors-list">{availableColors.slice(0, 3).join(', ')}{availableColors.length > 3 ? '...' : ''}</span>
           </div>
-        )}
-
-        {/* Nota de desenvolvimento se aplicável */}
-        {isDevelopment && developmentNote && (
-          <p className="product-card__dev-note">
-            <span aria-hidden="true">🔧</span> {developmentNote}
-          </p>
         )}
 
         {/* Ações */}
@@ -140,15 +134,15 @@ export function ProductCard({
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-outline btn-sm product-card__btn-notify"
-              aria-label={`Ser avisado no WhatsApp quando ${name} estiver disponível`}
+              aria-label={`Consultar disponibilidade de ${name} no WhatsApp`}
               onClick={() =>
                 trackEvent({
                   name: 'whatsapp_click',
-                  payload: { origin: 'Desenvolvimento - Notificar', target: name },
+                  payload: { origin: 'Catálogo - Disponibilidade', target: name },
                 })
               }
             >
-              🔔 QUERO SER AVISADO
+              CONSULTAR DISPONIBILIDADE
             </a>
           )}
 

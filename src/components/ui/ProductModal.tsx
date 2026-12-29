@@ -1,11 +1,12 @@
 import type { Product } from '../../types'
-import { STATUS_LABELS, IMAGE_TYPE_LABELS } from '../../types'
+import { STATUS_LABELS } from '../../types'
 import {
   generateAvailabilityWhatsAppLink,
   generateNotifyWhatsAppLink,
 } from '../../utils/whatsapp'
 import { OptimizedImage } from './OptimizedImage'
 import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { catalogPriceLabel } from '../../utils/catalog'
 import './ProductModal.css'
 
 interface ProductModalProps {
@@ -27,6 +28,7 @@ export function ProductModal({
 
   if (!isOpen || !product) return null
 
+  const price = catalogPriceLabel(product)
   const isReal = product.image.type === 'REAL_PRODUCT'
   const isDevelopment = product.status === 'DEVELOPMENT'
   const isQuoteOnly = product.status === 'QUOTE_ONLY'
@@ -60,25 +62,46 @@ export function ProductModal({
               height={product.image.height || 600}
               type={product.image.type}
               priority={true}
-              aspectRatio={product.image.type === 'PROMOTIONAL' ? '1229/1536' : product.category === 'HUEFORGE' ? '1043/1536' : '4/3'}
+              aspectRatio={product.image.width && product.image.height ? `${product.image.width}/${product.image.height}` : '4/3'}
               className="product-modal__img"
             />
+            {product.image.type !== 'REAL_PRODUCT' && (
+              <p className="product-modal__image-caption">Imagem ilustrativa do modelo.</p>
+            )}
             <div className="product-modal__badges">
               {isReal ? (
                 <span className="badge-pill badge-pill--real" aria-label="Fotografia do produto físico real">
                   ● FOTO REAL IL 3D
                 </span>
-              ) : (
-                <span className="badge-pill badge-pill--concept" aria-label={IMAGE_TYPE_LABELS[product.image.type] || 'Conceito'}>
-                  ◐ {IMAGE_TYPE_LABELS[product.image.type] || 'Conceito'}
-                </span>
-              )}
+              ) : null}
               {product.customizable && (
                 <span className="badge-pill badge-pill--custom">
                   ✏️ Personalizável
                 </span>
               )}
             </div>
+            {product.video && (
+              <figure className="product-modal__video">
+                <video controls playsInline preload="none" poster={product.video.poster}
+                  aria-label={`Demonstração de ${product.name}`}>
+                  <source src={product.video.src} type="video/mp4" />
+                  {product.video.captions && (
+                    <track kind="captions" src={product.video.captions} srcLang="pt-BR" label="Português" />
+                  )}
+                  Seu navegador não reproduz este vídeo. <a href={product.video.src}>Baixar demonstração</a>.
+                </video>
+                <figcaption>{product.video.caption}</figcaption>
+              </figure>
+            )}
+            {product.gallery && product.gallery.length > 0 && (
+              <div className="product-modal__gallery">
+                {product.gallery.map((image) => (
+                  <OptimizedImage key={image.src} src={image.src} alt={image.alt}
+                    width={image.width} height={image.height} type={image.type}
+                    aspectRatio={image.width && image.height ? `${image.width}/${image.height}` : '1/1'} />
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Coluna de Informações */}
@@ -95,8 +118,8 @@ export function ProductModal({
 
             <p className="product-modal__desc">{product.description}</p>
 
-            {product.price !== undefined && (
-              <p><strong>{product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong> por unidade</p>
+            {price && (
+              <p><strong>{price}</strong>{product.startingPrice === undefined && ' por unidade'}</p>
             )}
             <div className="product-modal__specs">
               {product.approximateDimensions && (
@@ -126,6 +149,16 @@ export function ProductModal({
                 </div>
               )}
 
+              {[
+                ['Tempo de produção:', product.productionLeadTime],
+                ['Cuidados com a peça:', product.careInstructions],
+                ['Troca em caso de defeito:', product.defectExchange],
+              ].map(([label, value]) => value && (
+                <div className="spec-item" key={label}>
+                  <span className="spec-label">{label}</span><span className="spec-value">{value}</span>
+                </div>
+              ))}
+
               {/* Informação sobre licença / autoria */}
               <div className="spec-item spec-item--license">
                 <span className="spec-label">Origem & Licença:</span>
@@ -138,16 +171,6 @@ export function ProductModal({
                 </span>
               </div>
             </div>
-
-            {/* Alerta de desenvolvimento se aplicável */}
-            {isDevelopment && product.developmentNote && (
-              <div className="dev-alert">
-                <span className="dev-alert__icon" aria-hidden="true">🔧</span>
-                <p>
-                  <strong>Fase de Laboratório:</strong> {product.developmentNote}
-                </p>
-              </div>
-            )}
 
             {/* Ações */}
             <div className="product-modal__actions">
@@ -181,7 +204,7 @@ export function ProductModal({
                   rel="noopener noreferrer"
                   className="btn btn-outline btn-lg modal-action-btn"
                 >
-                  🔔 QUERO SER AVISADO NO LANÇAMENTO
+                  CONSULTAR DISPONIBILIDADE
                 </a>
               )}
             </div>
