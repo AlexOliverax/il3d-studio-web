@@ -4,6 +4,7 @@ export const chaveiroAbridor: Product = {
   id: 'chaveiro-abridor-mini-celular',
   slug: 'chaveiro-abridor-mini-celular',
   name: 'Chaveiro Abridor de Lata Mini Celular',
+  price: 59.90,
   category: 'PERSONALIZADOS',
   shortDescription: 'Parece um mini celular, mas abre latinhas. Personalize com seu nome ou logo.',
   description: 'Um chaveiro 2 em 1: vá com ele na bolsa ou nas chaves e use o encaixe para levantar a lingueta da latinha. Impresso em 3D pela IL 3D Studio, com frente texturizada, câmeras em relevo no verso e argola com corrente metálica. Consulte cores, unidades avulsas e kits personalizados pelo WhatsApp. Retirada em Perus (SP) ou envio para todo o Brasil.',

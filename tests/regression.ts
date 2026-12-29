@@ -163,9 +163,13 @@ for (const testProduct of [
     assert.equal(html.split(expected).length - 1, 1, 'Show one price with the correct fixed or starting-price basis')
   }
 }
-assert.equal(products.find(p => p.id === 'sunset-arcade')?.price, 59.9)
+assert.equal(products.find(p => p.id === 'sunset-arcade')?.startingPrice, 59.9)
 const opener = products.find(p => p.id === 'chaveiro-abridor-mini-celular')!
-assert(opener && !catalogPriceLabel(opener), 'Do not reuse the Mercado Livre kit price as the single-keyring price')
+assert.equal(opener.price, 59.9, 'Approved site price for one opener')
+assert.equal(products.find(p => p.id === 'hue-001')?.price, 69.9)
+const flowerKit = products.find(p => p.id === 'presente-flor')!
+assert.equal(flowerKit.startingPrice, 49.9)
+assert.match(flowerKit.shortDescription, /5 chaveiros por R\$ 49,90 ou com 6 por R\$ 59,90/)
 const openerModal = renderToStaticMarkup(React.createElement(ProductModal, {
   product: opener, isOpen: true, onClose: noop, onAddToCart: noop, isInCart: false,
 }))
