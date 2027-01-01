@@ -33,3 +33,34 @@ export function createTotemPrismaNfcLite(
     licenseStatus,
   }
 }
+
+
+const imageRoot = '/images/totem-prisma-nfc-lite'
+const photo = (filename: string, alt: string): ProductImage => ({
+  src: `${imageRoot}/${filename}.webp`,
+  alt,
+  type: 'REAL_PRODUCT',
+  width: 1200,
+  height: 1200,
+})
+
+const cover = photo('00_capa_mesa-pix', 'Totem Prisma NFC Lite preto e dourado, vista de duas faces: número de mesa e Pix.')
+
+export const totemPrismaNfcLite = createTotemPrismaNfcLite(
+  cover,
+  [
+    photo('01_pix_frente', 'Face Pix do Totem Prisma NFC Lite.'),
+    photo('02_site_frente', 'Face Site do Totem Prisma NFC Lite.'),
+    photo('03_mesa_frente', 'Face personalizada com número de mesa.'),
+    photo('04_pix-site_angulo', 'Vista angulada das faces Pix e Site.'),
+    photo('05_site-mesa_angulo', 'Vista angulada das faces Site e número de mesa.'),
+    photo('06_escala_copo', 'Totem junto de um copo para referência visual de tamanho; copo não incluído.'),
+    photo('07_pecas', 'Peças desmontadas do Totem, incluindo três placas trocáveis e base, em fundo branco.'),
+  ],
+  {
+    src: `${imageRoot}/video-totem-giro-nfc.mp4`,
+    poster: cover.src,
+    caption: 'Demonstração real do giro do Totem e uso do NFC.',
+  },
+  'ORIGINAL',
+)
