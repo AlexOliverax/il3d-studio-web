@@ -172,3 +172,29 @@ const openerModal = renderToStaticMarkup(React.createElement(ProductModal, {
 for (const photo of opener.gallery!) assert(openerModal.includes(photo.src), 'Keep both real photos alongside the promotional cover')
 assert.equal(CATALOG_PAGE_SIZE, 12)
 console.log('Passed: integrated prices, keyring media, channel-specific pricing and twelve-product pagination.')
+
+// Totem Prisma NFC Lite: approved site price, media completeness and contact flow.
+const totems = filterCatalog(products, 'todos', 'Totem Prisma NFC Lite')
+assert.equal(totems.length, 1)
+const totem = totems[0]
+assert.equal(totem.price, 79.90)
+assert.equal(totem.productionLeadTime, '5 dias úteis')
+assert.equal(totem.material, 'PETG')
+assert.equal(totem.licenseStatus, 'ORIGINAL')
+assert.equal(totem.gallery?.length, 7)
+assert(totem.description.includes('não realiza pagamento por aproximação'))
+assert(totem.image.type === 'REAL_PRODUCT' && totem.gallery?.every(photo => photo.type === 'REAL_PRODUCT'))
+assert(totem.gallery?.at(-1)?.src.endsWith('07_pecas.webp'))
+assert(totem.video && existsSync('public' + totem.video.src) && existsSync('public' + totem.video.poster))
+const totemLabel = catalogPriceLabel(totem)!
+assert.equal(totemLabel.replace(/\u00a0/g, ' '), 'R$ 79,90')
+for (const html of [
+  renderToStaticMarkup(React.createElement(ProductCard, { product: totem, onAddToCart: noop, onOpenDetails: noop, isInCart: false })),
+  renderToStaticMarkup(React.createElement(ProductModal, { product: totem, isOpen: true, onClose: noop, onAddToCart: noop, isInCart: false })),
+]) {
+  assert(html.includes(totemLabel))
+}
+const totemQuote = new URL(generateCartWhatsAppLink([{product: totem, quantity: 1}], '', ''))
+assert.equal(totemQuote.pathname, '/5511950455233')
+assert(totemQuote.searchParams.get('text')?.includes(totem.name))
+console.log('Passed: Totem pricing, production lead time, original license, approved media, search, card/modal and WhatsApp quote.')

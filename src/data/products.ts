@@ -1,10 +1,11 @@
+import { totemPrismaNfcLite } from './totemPrismaNfcLite'
 import { chaveiroAbridor } from './chaveiroAbridor'
 import { felizAnoNovoProducts } from './felizAnoNovo'
 import { portaFotosProducts } from './natalPortaFotos'
 import type { Product } from '../types'
 import { hueforgeProducts } from './hueforge'
 
-export const products: Product[] = [chaveiroAbridor,
+export const products: Product[] = [chaveiroAbridor, totemPrismaNfcLite,
 ...felizAnoNovoProducts,
 {
   id: 'sunset-arcade',
